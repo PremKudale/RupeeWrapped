@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --bg-royal: #0A1B5E;
+    --bg-midnight: #050E36;
+    --text-ivory: #F7F3E6;
+    --accent-gold: #F2C14E;
+    --accent-blue: #7FA0FF;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile editorial film-grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Refined editorial surface (hairline luminous glass, no heavy boxes) */
+.luxe-surface {
+  background: linear-gradient(
+    165deg,
+    rgba(247, 243, 230, 0.08) 0%,
+    rgba(127, 160, 255, 0.03) 55%,
+    rgba(10, 27, 94, 0.25) 100%
+  );
+  border: 1px solid rgba(247, 243, 230, 0.13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.luxe-gold-surface {
+  background: linear-gradient(
+    155deg,
+    rgba(242, 193, 78, 0.17) 0%,
+    rgba(242, 193, 78, 0.04) 60%,
+    rgba(10, 27, 94, 0.3) 100%
+  );
+  border: 1px solid rgba(242, 193, 78, 0.36);
+  box-shadow: 0 18px 44px -18px rgba(242, 193, 78, 0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Hairline dividers */
+.hairline-t {
+  border-top: 1px solid rgba(247, 243, 230, 0.12);
+}
+.hairline-b {
+  border-bottom: 1px solid rgba(247, 243, 230, 0.12);
+}
+
+/* Hide scrollbars inside phone frame while preserving accessibility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
